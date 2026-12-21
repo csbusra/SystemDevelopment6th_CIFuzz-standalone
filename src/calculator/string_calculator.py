@@ -1,10 +1,12 @@
+
 # src/calculator/string_calculator.py
 
 from calculator.calculator import Calculator
 
+
 class InvalidExpressionException(Exception):
     """Raised when the expression format is invalid."""
-    pass
+
 
 class StringCalculator:
     def __init__(self):
@@ -14,14 +16,23 @@ class StringCalculator:
         """
         Format: "Number Operator Number" (例: "10 + 2.5")
         """
-        
-        
-        parts = expression.split(" ")
-        
-        val_a = float(parts[0])
-        val_b = float(parts[2])
-            
-        op = parts[1]
+
+        try:
+            parts = expression.split()
+
+            if len(parts) != 3:
+                raise InvalidExpressionException(
+                    "Invalid expression format"
+                )
+
+            val_a = float(parts[0])
+            op = parts[1]
+            val_b = float(parts[2])
+
+        except (ValueError, AttributeError):
+            raise InvalidExpressionException(
+                "Invalid expression format"
+            )
 
         if op == '+':
             return self.calc.add(val_a, val_b)
@@ -34,4 +45,6 @@ class StringCalculator:
         elif op == '%':
             return self.calc.modulo(val_a, val_b)
         else:
-            raise InvalidExpressionException(f"System Error: Unsupported operator '{op}'")
+            raise InvalidExpressionException(
+                f"System Error: Unsupported operator '{op}'"
+            )
