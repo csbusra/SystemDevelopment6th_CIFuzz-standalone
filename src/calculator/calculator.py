@@ -1,95 +1,44 @@
-"""
-A simple calculator module with basic arithmetic operations.
-"""
+"""Calculator module with basic arithmetic operations."""
 
 
 class InvalidInputException(Exception):
-    """Exception raised when input values are outside the valid range."""
-    pass
+    """Exception raised for invalid input values."""
 
 
 class Calculator:
-    """Calculator class providing basic arithmetic operations."""
-
-
+    """A simple calculator class."""
 
     def add(self, a, b):
-        """Add two numbers.
-
-        Args:
-            a: First number
-            b: Second number
-
-        Returns:
-            Sum of a and b
-
-        Raises:
-            InvalidInputException: If any input is outside valid range
-        """
+        """Calculate a + b."""
         return a + b
 
     def subtract(self, a, b):
-        """Subtract b from a.
-
-        Args:
-            a: First number
-            b: Second number
-
-        Returns:
-            Difference of a and b
-
-        Raises:
-            InvalidInputException: If any input is outside valid range
-        """
+        """Calculate a - b."""
         return a - b
 
     def multiply(self, a, b):
-        """Multiply two numbers.
-
-        Args:
-            a: First number
-            b: Second number
-
-        Returns:
-            Product of a and b
-
-        Raises:
-            InvalidInputException: If any input is outside valid range
-        """
+        """Calculate a * b."""
         return a * b
 
     def divide(self, a, b):
-        """Divide a by b.
-
-        Args:
-            a: Numerator
-            b: Denominator
-
-        Returns:
-            Quotient of a and b
-
-        Raises:
-            InvalidInputException: If any input is outside valid range
-            ValueError: If b is zero
-        """
+        """Calculate a / b."""
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
 
     # TODO: Implement modulo operation
-    # def modulo(self, a, b):
-    #     """Calculate a modulo b.
+    def modulo(self, a, b):
+        """Calculate a modulo b.
 
-    #     Args:
-    #         a: First number
-    #         b: Second number
+        Args:
+            a: First number
+            b: Second number
 
-    #     Returns:
-    #         Remainder of a divided by b
+        Returns:
+            Remainder of a divided by b
 
-    #     Raises:
-    #         InvalidInputException: If any input is outside valid range
-    #         ValueError: If b is zero
-    #     """
-    #     return a % b
-
+        Raises:
+            InvalidInputException: If any input is outside valid range
+            ValueError: If b is zero
+        """
+        return a % b
