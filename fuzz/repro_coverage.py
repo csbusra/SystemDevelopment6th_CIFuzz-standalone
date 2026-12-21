@@ -1,42 +1,49 @@
+
 import sys
 import os
 
-# Add the src directory to the system path to allow importing the target module
+# Add the src directory to the system path
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
-from fuzz_calculator import TestOneInput
 
-def run_corpus(corpus_dir):
+from fuzz_calculator import TestOneInput as TestCalculatorInput
+from fuzz_string_calculator import TestOneInput as TestStringCalculatorInput
+
+
+def run_corpus(corpus_dir, test_function):
     """
-    Reads files from the specified corpus directory and replays them
-    against the fuzzing target function (TestOneInput).
+    Reads files from a corpus directory and replays them
+    against the specified fuzzing target function.
     """
     if not os.path.exists(corpus_dir):
         print(f"Skipping {corpus_dir}")
         return
 
     files = os.listdir(corpus_dir)
-    # Iterate through all files in the directory sequentially
+
     for fname in files:
         path = os.path.join(corpus_dir, fname)
-        # Skip directories or hidden files (e.g., .gitignore)
+
+        # Skip directories and hidden files
         if not os.path.isfile(path) or fname.startswith("."):
             continue
-            
+
         with open(path, "rb") as f:
             data = f.read()
-        
+
         try:
-            # Replay the input data against the target function
-            TestOneInput(data)
+            test_function(data)
         except SystemExit:
             continue
-        except:
-            # Critical for coverage: Ignore errors and continue to the next input.
-            # We want to measure the code path executed even if the input causes a crash.
+        except Exception:
+            # Continue replaying other inputs for coverage collection
             pass
 
+
 if __name__ == "__main__":
-    # Process all directories provided as command-line arguments (e.g., corpus_calc, crashes)
+    # Replay each corpus using its corresponding fuzzing target
     if len(sys.argv) > 1:
-        for d in sys.argv[1:]:
-            run_corpus(d)
+        for corpus_dir in sys.argv[1:]:
+            if "string" in corpus_dir.lower():
+                run_corpus(corpus_dir, TestStringCalculatorInput)
+            else:
+                run_corpus(corpus_dir, TestCalculatorInput)
