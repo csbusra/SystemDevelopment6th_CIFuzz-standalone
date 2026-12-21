@@ -9,7 +9,6 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "../src"))
 import atheris
 # Import based on the project directory structure
 from calculator.string_calculator import StringCalculator, InvalidExpressionException
-from calculator.calculator import InvalidInputException
 
 # Global variable to count execution iterations
 TEST_COUNT = 0
